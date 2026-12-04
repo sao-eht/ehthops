@@ -6,5 +6,15 @@ echo "	Container HOPS data output, DATADIR:    \"$DATADIR\""
 
 cd $WRKDIR
 
-alma_pcal $DATADIR/alist.v6 -g -c -cf $WRKDIR/temp/cf_all -o $DATADIR/cf2_pcal > log/pcal.out 2> log/pcal.err
+REF="A"
+
+# calibrated reference station relative delays
+alma_calref $DATADIR/alist.v6 -r "$REF" -t 50 -o $DATADIR/cf2_calref &
+
+# experiment-wide constant bandpass and fallback
+alma_pcal $DATADIR/alist.v6 -r "$REF" -g -c -cf $WRKDIR/temp/cf_all -o $DATADIR/cf2_pcal > log/pcal.out 2> log/pcal.err &
+
+# override with track-breaks segmented bandpass for specific stations
+alma_pcal $DATADIR/alist.v6 -r "$REF" -g -c -cf $WRKDIR/temp/cf_all -o $DATADIR/cf2_pcal_seg -s -m N >> log/pcal.out 2>> log/pcal.err &
+
 echo "DONE"
