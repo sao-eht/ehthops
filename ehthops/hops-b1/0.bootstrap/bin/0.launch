@@ -274,6 +274,7 @@ else
         echo "  Campaign year, OBSYEAR:        $OBSYEAR"
         echo "  Mixed polarization calibration, MIXEDPOL:        $MIXEDPOL"
         echo "  Use HAXP data for ALMA, HAXP:        $HAXP"
+        echo "  Use HMIX stand-alone mixedpol data:  $HMIX"
         echo "  Job array cap, JOBARRAY_CAP:        $JOBARRAY_CAP"
         echo "  Max baselines per fourfit job, MAX_BASELINES_PER_FOURFIT_JOB:        $MAX_BASELINES_PER_FOURFIT_JOB"
         echo "  Command:     $@"
