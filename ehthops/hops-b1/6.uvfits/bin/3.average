@@ -29,6 +29,7 @@ AVERAGE_ONE_FILE = r'''
 import os
 import sys
 import ehtim as eh
+from eat.io.polbasis import copy_polbasis
 
 uvf = sys.argv[1]
 (base, ext) = os.path.splitext(uvf)
@@ -44,6 +45,8 @@ obs = obs.avg_coherent(10.)
 # Save to .tmp and rename when complete, so a killed process never leaves a half-written +avg.uvfits
 outname = f'{base}+avg{ext}'
 obs.save_uvfits(f'{outname}.tmp')
+# copy POLBASIS and POLMAP since ehtim writes a new header in the previous step without them
+copy_polbasis(uvf, f'{outname}.tmp')
 os.replace(f'{outname}.tmp', outname)
 '''
 
