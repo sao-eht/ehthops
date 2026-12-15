@@ -1,10 +1,10 @@
 * Ensure these settings are captured regardless of control-file concatenation order by introducing an (effectively) 'if true' statement
 if scan > 001-000000
 
-* [2026-05-20 03:24:59] lblackburn@holy7c02112.rc.fas.harvard.edu:/n/holylabs/doeleman_lab/Lab/lblackburn/workshop/e24c09-run1/hops-b3$ /n/home09/lblackburn/bin/mkchanids 0.bootstrap/data/3844/100-0023/AA.B.1.49MDM6
+* [2026-06-21 09:35:00] lblackburn@holy7c02111.rc.fas.harvard.edu:/n/holylabs/doeleman_lab/Lab/lblackburn/workshop/e24c09-run1/hops-b3/0.bootstrap/data/3844$ /n/home09/lblackburn/bin/mkchanids 100-0023/AA.B.1.49MDM6
 
 * ref_freq 346662.796875 * original from fringe file
-ref_freq 347600.0 * band center
+ref_freq 347570.703125 * band center
 
 chan_ids abcdefghijklmnopqrstuvwxyzABCDEF
     346662.796875 346721.390625 346779.984375 346838.578125 346897.171875
@@ -14,3 +14,4 @@ chan_ids abcdefghijklmnopqrstuvwxyzABCDEF
     347834.671875 347893.265625 347951.859375 348010.453125 348069.046875
     348127.640625 348186.234375 348244.828125 348303.421875 348362.015625
     348420.609375 348479.203125
+
