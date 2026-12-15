@@ -17,4 +17,6 @@ alma_pcal $DATADIR/alist.v6 -r "$REF" -g -c -cf $WRKDIR/temp/cf_all -o $DATADIR/
 # override with track-breaks segmented bandpass for specific stations
 alma_pcal $DATADIR/alist.v6 -r "$REF" -g -c -cf $WRKDIR/temp/cf_all -o $DATADIR/cf2_pcal_seg -s -m N >> log/pcal.out 2>> log/pcal.err &
 
+wait $(jobs -p)
+
 echo "DONE"
